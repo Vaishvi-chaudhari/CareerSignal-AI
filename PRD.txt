@@ -1,0 +1,195 @@
+CareerSignal AI
+AI-Powered Job Market Intelligence Platform
+Product Requirements Document  |  Portfolio Edition
+
+
+
+
+1.  Project Title & Tagline
+
+
+CareerSignal AI is a full-stack, AI-driven web platform that continuously scrapes live job postings, extracts and trends in-demand skills using NLP, forecasts future skill demand using ML, and performs personalized resume skill-gap analysis — all served through a clean, interactive dashboard.
+
+
+2.  Problem Statement
+
+
+The Core Problem
+Job seekers, students, and career-switchers face three compounding problems:
+
+
+Who Suffers
+Fresh graduates entering highly competitive markets (India, SE Asia, etc.)
+Career switchers pivoting into AI/ML, Data Science, or Cloud roles
+Working professionals unsure if their current skills are still market-relevant
+Bootcamp students who need to know what to prioritize in limited time
+
+
+
+3.  Skills Demonstrated (For Recruiters)
+
+This project is architecturally designed to showcase the exact skills assessed in AI/ML Engineer and Data Scientist interviews:
+
+
+
+4.  MVP — Minimum Viable Product
+
+
+4.1 MVP Scope
+
+
+4.2 MVP Tech Stack
+
+
+
+
+
+
+
+5.  Step-by-Step Build Plan
+
+Follow this sequence strictly. Each phase has clear deliverables before moving to the next.
+
+Phase 1 — Foundation & Data Pipeline (Week 1–2)
+
+
+Step 1.1 — Project Setup
+Create GitHub repo with folders: /scraper, /backend, /frontend, /notebooks, /models
+Set up Python virtual environment; install Scrapy, spaCy, FastAPI, SQLAlchemy
+Design PostgreSQL schema: jobs table (id, title, company, location, description, source, scraped_at), skills table (id, skill_name), job_skills table (job_id, skill_id, count)
+Write docker-compose.yml for local Postgres instance
+
+Step 1.2 — Build the Scraper
+Start with Naukri.com or Remotive.com (less aggressive anti-bot) using Scrapy
+Target fields: job title, company, location, full description, date posted
+Add rotating User-Agents; add 2–3 second delay between requests
+Store raw HTML + parsed fields in DB; mark failed scrapes for retry
+Schedule with APScheduler or cron to run daily at 2 AM
+Test with 100 jobs, confirm data quality, then scale to 500/day
+
+
+Phase 2 — NLP Skill Extraction (Week 2–3)
+
+Step 2.1 — Build the Skill Extractor
+Curate a master skill list: download from GitHub (e.g., 'skills-ml' repo) — covers 6000+ tech skills
+Use spaCy's PhraseMatcher to find skills in job descriptions (fast, accurate for known terms)
+Normalize: 'React.js' → 'React', 'Python3' → 'Python', 'AWS Lambda' → 'AWS'
+Run extraction on all scraped jobs; populate job_skills table
+Write Jupyter notebook showing top 50 skills with frequency counts — this IS a deliverable
+
+Step 2.2 — Upgrade with BERT (Optional but impressive)
+Fine-tune a sentence-transformers model (all-MiniLM-L6-v2) to embed job descriptions
+Cluster similar jobs using K-Means to auto-detect role categories
+This allows filtering the dashboard by 'Data Engineer', 'ML Engineer', 'Frontend Dev' without manual tagging
+
+Phase 3 — Trend Analysis Dashboard (Week 3–4)
+
+Step 3.1 — Backend API
+Create FastAPI endpoints: GET /skills/trending?role=&city=&days=30, GET /skills/top?limit=20, GET /jobs/count-by-date
+Add Redis caching (or simple TTL dict) so dashboard loads fast
+Return data as JSON that React can consume directly
+
+Step 3.2 — Frontend Dashboard
+Build React app with 4 pages: Dashboard, Trends, Resume Analyzer, About
+Dashboard: horizontal bar chart of top skills (Recharts), filter dropdowns for role/city
+Trends page: line chart showing skill frequency over past 4 weeks, badge labels (Rising ↑ / Declining ↓)
+Add role comparison: 'Data Scientist vs ML Engineer — skill overlap and differences'
+
+Phase 4 — Resume Skill-Gap Analyzer  (Week 4–5)
+
+Step 4.1 — Resume Parser
+Accept PDF upload in React; send to FastAPI /resume/analyze endpoint
+Use PyMuPDF (fitz) to extract text from PDF; fallback to pdfminer for scanned docs
+Run same spaCy skill extractor on resume text to get candidate's skill set
+
+Step 4.2 — Gap Analysis
+User selects target role (Data Scientist, Backend Dev, etc.)
+System computes: skills user has, top 20 skills required for role (from your DB), gap = required minus present
+Display: match score as percentage, 'You have these ✓', 'You are missing these ✗', 'Bonus skills you have but aren't required'
+Use TF-IDF cosine similarity for overall resume-to-job-description matching (score 0–100)
+
+Phase 5 — Forecasting Module (Week 6–7)
+
+
+Step 5.1 — Time-Series Forecasting
+Aggregate: weekly skill frequency counts per skill over time → creates time series
+Start with Facebook Prophet (easiest to use, handles seasonality well)
+Forecast each skill's demand 4 weeks forward; store predictions in DB
+Label each skill: Rising (forecast > current by 10%), Declining (forecast < current by 10%), Stable
+Run as weekly batch job via Airflow or simple cron
+
+Step 5.2 — Display in Dashboard
+Add 'Forecast' tab showing predicted top 10 rising skills next month
+Show confidence interval bands on the line chart (Prophet outputs these)
+Add 'Skill Report Card' — shows a skill's 3-month trend + 1-month forecast in one view
+
+Phase 6 — Polish & Deploy (Week 7–8)
+
+Write README with architecture diagram, demo GIF, setup instructions
+Deploy backend on Render.com free tier; frontend on Vercel
+Add loading states, error boundaries, empty states to all React components
+Record a 3-minute Loom walkthrough — link in your GitHub and resume
+Create a Jupyter notebook portfolio showing EDA on your scraped dataset
+Tag v1.0 release on GitHub
+
+
+
+
+
+
+6.  Full PRD — Product Requirements Document
+
+6.1 Vision
+CareerSignal AI enables any job seeker to instantly understand what the live market demands, where their resume falls short, and where skill demand is heading — all powered by real scraped data and ML models, not surveys or editorial opinions.
+
+6.2 Users & Personas
+
+
+6.3 Feature Requirements
+
+Module 1: Job Scraper & Data Pipeline
+
+
+Module 2: Skill Trend Dashboard
+
+
+Module 3: Forecasting Engine
+
+
+Module 4: Resume Skill-Gap Analyzer
+
+
+6.4 Non-Functional Requirements
+
+
+6.5 Out of Scope (For v1)
+User accounts / authentication
+Job application tracking
+Email alerts for skill trend changes
+Mobile app
+Integrations with LinkedIn profile import
+Salary prediction
+
+
+7.  Drawbacks & Honest Risk Assessment
+
+
+
+
+8.  Architecture Overview
+
+The platform is divided into 4 layers that map directly to the 4 features:
+
+
+
+Data Flow
+Scrapy scrapes job sites daily → raw data in PostgreSQL
+NLP pipeline processes new jobs → extracts skills → populates job skills table
+Prophet model runs weekly → generates skill forecasts → stored in forecasts table
+FastAPI reads from DB → serves JSON to React frontend
+User uploads resume → FastAPI extracts skills → compares vs market data → returns gap report
+
+
+9.  Suggested Roadmap
+
+

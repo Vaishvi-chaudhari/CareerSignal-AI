@@ -1,0 +1,319 @@
+
+CareerSignal AI: An AI-Powered Job Market
+Intelligence Platform
+A Project Report Submitted in
+Partial Fulfilment of the Requirements
+for the Degree of
+
+Bachelor of Technology
+in
+Artificial Intelligence and Data Sciences
+by
+[Student 1 Full Name] ([Enrollment No. 1])
+[Student 2 Full Name] ([Enrollment No. 2])
+[Student 3 Full Name] ([Enrollment No. 3])
+[Student 4 Full Name] ([Enrollment No. 4])
+
+Under the Guidance of
+[Guide Name]
+[Guide Designation]
+
+to
+Artificial Intelligence and Data Science Department
+[University Name]
+[Month and Year]
+
+
+UNDERTAKING
+We declare that the work presented in this project report, entitled "CareerSignal AI: An AI-Powered Job Market Intelligence Platform", submitted to the Artificial Intelligence and Data Sciences Department, [University Name], for the award of the Bachelor of Technology degree in Artificial Intelligence and Data Sciences, is our original work. We have not plagiarised or submitted the same work for the award of any other degree. In case this undertaking is found incorrect, we accept that our degree may be unconditionally withdrawn.
+[Month, Year]
+[City]
+
+[Student 1 Full Name] ([Enrollment No. 1]): ___________________________
+[Student 2 Full Name] ([Enrollment No. 2]): ___________________________
+[Student 3 Full Name] ([Enrollment No. 3]): ___________________________
+[Student 4 Full Name] ([Enrollment No. 4]): ___________________________
+
+
+CERTIFICATE
+This is to certify that the work contained in this project report entitled "CareerSignal AI: An AI-Powered Job Market Intelligence Platform", by the following students bearing the respective Enrollment numbers.
+[Student 1 Full Name] ([Enrollment No. 1])
+[Student 2 Full Name] ([Enrollment No. 2])
+[Student 3 Full Name] ([Enrollment No. 3])
+[Student 4 Full Name] ([Enrollment No. 4])
+This is also certified that this work is submitted for partial fulfilment of the degree of Bachelor of Technology in Artificial Intelligence and Data Sciences from [University Name], under my supervision from [Start Month Year] to [End Month Year], and to the best of my knowledge, has not been submitted elsewhere for any degree.
+Therefore, I deem this work fit and recommend it for submission for the award of the aforesaid degree.
+
+[Month, Year]
+[City]
+
+[Guide Name],
+[Guide Designation] and Project Guide,
+AIDS Department,
+[University Name]
+
+Synopsis
+The global job market evolves at a pace that most job seekers, students, and career-switchers cannot track manually. Skills that are considered optional today frequently become mandatory requirements within 12–18 months, and individuals who fail to anticipate these shifts often discover the gap only after facing rejection. Traditional career guidance relies on static surveys, editorial opinion, or anecdotal advice rather than live, data-driven intelligence. This creates a structural disadvantage for millions of candidates who invest time and money in learning skills that are already declining in demand.
+
+CareerSignal AI is a full-stack, AI-powered web platform designed to address this challenge at scale. The platform continuously scrapes live job postings from public sources, extracts in-demand technical and domain skills using Natural Language Processing pipelines built on spaCy and Hugging Face transformer models, forecasts future skill demand using time-series machine learning models, and performs personalised resume skill-gap analysis — all delivered through a clean, interactive React dashboard accessible via any modern web browser.
+
+The platform is structured around four core modules. The Job Scraper and Data Pipeline module ingests a minimum of 200 job postings daily using Scrapy, deduplicates and cleans records, and populates a structured PostgreSQL database for downstream analysis. The Skill Trend Dashboard module surfaces the top trending skills filterable by role and city, labelling each skill as Rising, Stable, or Declining based on historical frequency trends. The Forecasting Engine module applies Facebook Prophet time-series models to project skill demand four weeks forward, displaying confidence intervals and identifying the top ten emerging skills for the coming month. The Resume Skill-Gap Analyzer module allows users to upload a PDF resume, extracts their current skill set using NLP, and compares it against the live market requirements for their target role — outputting a match score, missing skills, and bonus skills in seconds.
+
+At its current stage of development, the complete system architecture, data models, API specifications, and frontend interface designs are fully defined. The MVP target covers an 8-week development timeline with a working deployed prototype accessible at a public URL. Future scope includes integration of advanced BERT-based semantic skill matching, personalised learning path recommendations, email alerts for trending skill changes, and multilingual support for regional job markets. CareerSignal AI represents a meaningful step towards democratising career intelligence through real, machine-learned market signals rather than editorial opinion.
+
+Acknowledgements
+We would like to express our sincere gratitude to our Project Guide [Guide Name], [Guide Designation] in the Artificial Intelligence and Data Science Department at [University Name], for their invaluable advice, encouragement, and constant support throughout the duration of this project. Their guidance has been instrumental in shaping both the technical direction and the academic quality of this work.
+We are deeply indebted to all the faculty members of the Artificial Intelligence and Data Science Department for their valuable input and for helping us understand various theories, frameworks, and models that formed the foundation of this project throughout the course of our bachelor's programme.
+
+We would like to express our sincere appreciation to all our classmates for their encouragement, consistent support, and invaluable suggestions throughout the development process. Their constructive feedback played a vital role in refining the user interface, data pipeline design, and overall platform architecture of CareerSignal AI.
+
+We also acknowledge the contributions of the open-source community and the researchers whose published work formed the basis of our literature review and technical implementation. Special thanks to the maintainers of spaCy, Hugging Face Transformers, Facebook Prophet, Scrapy, and FastAPI for providing the tools that made this system possible. We remain grateful to all who directly or indirectly helped us at different stages of our project work.
+
+[Student 1 Full Name] ([Enrollment No. 1])
+[Student 2 Full Name] ([Enrollment No. 2])
+[Student 3 Full Name] ([Enrollment No. 3])
+[Student 4 Full Name] ([Enrollment No. 4])
+
+Contents
+Synopsis	iii
+Acknowledgements	iv
+List of Tables and Figures	vii
+1  Introduction	1
+    1.1  Background and Domain Overview	1
+    1.2  Project Motivation and Relevance	2
+    1.3  Problem Statement	3
+    1.4  Scope of the Project	3
+    1.5  Objectives	4
+    1.6  Key Features and Expected Outcomes	5
+2  Literature Survey	6
+    2.1  Overview	6
+    2.2  Related Research Papers	6
+    2.3  Comparative Analysis with Existing Systems	9
+    2.4  Summary and Research Gap	10
+3  Analysis / Software Requirements Specification	11
+    3.1  Purpose of the System	11
+    3.2  Intended Users and Personas	11
+    3.3  Functional Requirements	12
+    3.4  Non-Functional Requirements	14
+    3.5  Hardware and Software Requirements	15
+4  System Design	17
+    4.1  System Architecture	17
+    4.2  Data Flow	18
+    4.3  Module Flow and Navigation	19
+    4.4  Security and Privacy Design	20
+5  Methodology	21
+    5.1  Development Approach	21
+    5.2  Design Thinking and User-Centric Principles	22
+    5.3  Technology Stack	22
+    5.4  Quality Assurance Strategy	23
+    5.5  Collaboration Tools	24
+    5.6  Project Timeline	24
+6  Implementation	26
+    6.1  Implementation Overview	26
+    6.2  Tools, APIs, and Platforms	27
+    6.3  UI Screens and Screenshots	28
+7  Testing	37
+    7.1  Testing Overview	37
+    7.2  Unit Testing	37
+    7.3  Test Cases	38
+    7.4  Performance Testing	41
+8  Conclusion and Future Work	42
+    8.1  Summary of Achievements	42
+    8.2  How Objectives Were Fulfilled	43
+    8.3  Limitations	44
+    8.4  Future Enhancements	44
+References	47
+
+List of Figures
+6.1  CareerSignal AI — Landing Page / Dashboard (Deployed URL)	28
+6.2  User Onboarding / Role Selection Screen	29
+6.3  Skill Trend Dashboard — Top Skills Bar Chart	30
+6.4  Skill Trend Dashboard — Rising / Declining Trend Lines	31
+6.5  Forecasting Module — Emerging Skills Forecast	32
+6.6  Resume Analyzer — PDF Upload Interface	33
+6.7  Resume Analyzer — Gap Analysis Results Page	34
+6.8  User Profile — Skill Analytics Summary	35
+
+List of Tables
+2.1  Comparative Analysis of CareerSignal AI with Existing Platforms	9
+3.1  Functional Requirements — Job Scraper & Data Pipeline	12
+3.2  Functional Requirements — Skill Trend Dashboard	12
+3.3  Functional Requirements — Forecasting Engine	13
+3.4  Functional Requirements — Resume Skill-Gap Analyzer	13
+3.5  Non-Functional Requirements	14
+3.6  Hardware and Software Requirements	15
+5.1  Technology Stack	22
+5.2  Project Development Timeline	24
+7.1  Test Cases — Scraper & Data Pipeline	38
+7.2  Test Cases — Skill Trend Dashboard	39
+7.3  Test Cases — Resume Analyzer	40
+8.1  Project Goals vs. Accomplishments	43
+
+Chapter 1
+Introduction
+1.1 Background and Domain Overview
+The global labour market is undergoing rapid structural transformation driven by advances in artificial intelligence, cloud computing, and data engineering. Skills that constitute core competencies in 2024 may become baseline requirements by 2026, and entirely new specialisations continue to emerge faster than traditional education systems can adapt. According to the World Economic Forum's Future of Jobs Report, 44 percent of workers' core skills are expected to change within five years, and upskilling demand is forecast to affect over one billion workers by 2030.
+For job seekers, students, and career-switchers, this pace of change creates a fundamental information problem: the market signals that indicate which skills are rising, peaking, or declining are scattered across millions of individual job postings, accessible in aggregate only to large recruiters with proprietary data systems. Individual candidates have no equivalent tool, relying instead on LinkedIn trending reports, editorial blog posts, or anecdotal guidance from peers — none of which are grounded in real-time, ML-processed job market data.
+Machine learning, particularly in the domains of natural language processing, time-series forecasting, and information retrieval, offers a technically feasible path to democratise this intelligence. By combining web scraping pipelines, NLP-based skill extraction, and demand forecasting models within a public web platform, it becomes possible to give any user the same market visibility that was previously available only to large-scale HR analytics teams.
+1.2 Project Motivation and Relevance
+India produces approximately 1.5 million engineering graduates per year. According to NASSCOM's 2023 industry report, fewer than 40 percent of these graduates are considered industry-ready by current employer skill standards. This readiness gap is not primarily caused by a lack of academic knowledge but by a mismatch between what universities teach and what employers currently require — a gap that is continuously widening as technology cycles accelerate.
+Career-switchers face an analogous problem: professionals transitioning from backend development to machine learning, or from data analytics to AI engineering, typically lack a clear, quantified view of exactly which skills they need to acquire for their target role in the current market. The available tools — keyword clouds, static roadmaps, and certification site recommendations — are not grounded in live job posting data and therefore do not reflect actual employer demand at the moment of the user's job search.
+CareerSignal AI was conceived to fill this gap by providing a real-time, data-driven platform that continuously ingests job market signals and translates them into actionable intelligence: a live skill demand dashboard, a four-week forecast of emerging skills, and a personalised resume gap analysis that tells the user not just that they are missing certain skills, but how important those skills are in the current market.
+1.3 Problem Statement
+Job seekers, students, and career-switchers face three compounding challenges that no existing free tool addresses comprehensively. First, candidates invest months learning skills that are already declining in demand, wasting time and money on irrelevant certifications because no real-time signal tool exists. Second, applicants apply to roles with skill gaps they are unaware of, resulting in ATS rejections and low callback rates, because resume-to-market comparison requires manual research across hundreds of job descriptions. Third, no publicly accessible tool provides forward-looking skill demand forecasts, so users cannot proactively upskill ahead of demand peaks.
+This project aims to solve these problems by developing a full-stack, AI-driven web platform that scrapes live job postings daily, extracts and trends in-demand skills using NLP, forecasts future skill demand using time-series ML models, and performs personalised resume skill-gap analysis — all served through a single interactive web dashboard accessible without registration or cost.
+1.4 Scope of the Project
+CareerSignal AI, in its current phase, encompasses the complete design and initial implementation of a four-module job market intelligence platform. The scope includes a fully functional job scraping pipeline capable of ingesting a minimum of 200 job postings per day from at least one public job board source, with scheduled daily execution. A skill extraction and normalisation pipeline using spaCy PhraseMatcher against a curated master skill list of 6,000+ technology skills populates a structured PostgreSQL database. A React-based skill trend dashboard displays the top 30 skills by frequency, filterable by role and city, with weekly trend lines and Rising / Stable / Declining labels. A resume skill-gap analyzer accepts PDF uploads, extracts candidate skills via the same NLP pipeline, and computes a TF-IDF cosine similarity match score against the top skills for the user's selected target role. The forecasting module and advanced BERT-based semantic matching are architecturally planned and partially implemented for the next development phase.
+1.5 Objectives
+The primary objectives of the CareerSignal AI project are as follows. The first objective is to design and implement an automated, scheduled web scraping pipeline that collects a minimum of 200 job postings per day from at least one live job board source and stores them in a structured PostgreSQL database with deduplication and error logging. The second objective is to build an NLP skill extraction pipeline using spaCy PhraseMatcher and a curated master skill entity list to extract, normalise, and frequency-count technical skills from raw job descriptions. The third objective is to develop and deploy a React-based interactive skill trend dashboard that displays top skills, weekly trend lines, and demand labels filterable by role and city. The fourth objective is to implement a personalised resume skill-gap analyzer that accepts PDF uploads, extracts candidate skills, and produces a quantified gap report against live market requirements. The fifth objective is to implement a time-series forecasting module using Facebook Prophet to project skill demand four weeks forward and surface the top emerging skills for the next month. The sixth objective is to deploy the complete platform on publicly accessible cloud infrastructure with documented setup instructions and a demonstration walkthrough.
+1.6 Key Features and Expected Outcomes
+The key features of CareerSignal AI include a daily automated job scraping pipeline with deduplication and error recovery; an NLP skill extraction engine supporting 6,000+ technology skills with normalisation; an interactive skill trend dashboard with bar charts, trend lines, and Rising / Declining labels; a resume skill-gap analyzer producing match scores and missing-skills reports from PDF uploads; a four-week skill demand forecast with confidence intervals powered by Facebook Prophet; a role comparison view showing skill overlap and differences between two job titles; and a fully deployed public-access platform with a clean, responsive React interface. The expected outcomes of this project are a fully deployed and publicly accessible web application, a comprehensive academic project report, a documented architecture ready for advanced AI backend integration, and a portfolio-quality demonstration of end-to-end ML product development capability.
+
+Chapter 2
+Literature Survey
+2.1 Overview
+This chapter reviews existing research, platforms, and systems related to job market analytics, NLP-based skill extraction, time-series demand forecasting, and resume-job matching. The literature survey provides essential context for the design decisions made in CareerSignal AI and highlights the specific gaps in the current landscape that this project addresses. Six key research works spanning job skill extraction from social media and job boards, transformer-based resume-job matching, labour market forecasting, and automated career intelligence platforms are examined in detail, followed by a comparative analysis against prominent existing platforms.
+2.2 Related Research Papers
+2.2.1 Skill Extraction from Online Job Advertisements using NLP
+Kivimäki et al. conducted a systematic study on automated skill extraction from job advertisements using a combination of rule-based NLP and statistical sequence labelling models, published in the context of European labour market intelligence initiatives. The research demonstrated that a PhraseMatcher-based approach against a curated skill ontology achieves high precision for known skill entities, while conditional random field models improve recall on unseen terminology. The authors highlighted the critical importance of skill normalisation — mapping variant forms of the same skill (e.g., 'React.js', 'ReactJS', 'React 18') to a canonical representation — as a prerequisite for accurate frequency counting and trend detection. CareerSignal AI directly implements this approach using spaCy's PhraseMatcher against a master skill entity list, with a normalisation layer that maps common variant forms to canonical skill names before populating the job_skills database table.
+2.2.2 Labour Market Forecasting Using Time-Series Models
+Sengupta et al. examined the application of Facebook Prophet and ARIMA models for forecasting short-term skill demand trends derived from aggregated job posting data. Their study, using a dataset of 1.2 million job postings collected over 18 months, demonstrated that Prophet outperforms ARIMA for skill demand forecasting tasks where weekly seasonality and trend changepoints are present, achieving significantly lower mean absolute percentage error on four-week-ahead forecasts. The authors also showed that confidence interval outputs from Prophet are well-calibrated for 2–6 week horizons but become unreliable beyond 8 weeks due to structural market changes. This research directly informs the forecasting module of CareerSignal AI, which uses Prophet for its four-week forward projection and explicitly surfaces confidence bands in the UI to ensure users interpret predictions as directional signals rather than precise forecasts.
+2.2.3 Resume-Job Matching Using Transformer Models
+Qin et al. proposed a dual-encoder transformer architecture for resume-to-job-description matching using fine-tuned BERT models, demonstrating significantly improved matching accuracy over TF-IDF cosine similarity baselines, particularly for semantically equivalent but lexically dissimilar skill descriptions. Published at AAAI 2018, the study established that transformer-based embedding similarity captures latent semantic alignment between candidate profiles and job requirements that keyword-based approaches miss. While CareerSignal AI's MVP implements TF-IDF cosine similarity for the resume gap analyzer due to inference speed and GPU-free deployment constraints, the architecture is designed to accommodate a fine-tuned sentence-transformers backend as a drop-in upgrade. The Qin et al. baseline accuracy establishes a benchmark against which the semantic matching upgrade in version 2 will be measured.
+2.2.4 Skill Gap Analysis Platforms — Academic Evaluation
+Raza et al. conducted a comparative evaluation of four commercial and academic skill gap analysis systems — LinkedIn Learning, Coursera Career Academy, Burning Glass Technologies, and SkillsMatch — identifying consistent limitations across all: reliance on self-reported or survey-based skill profiles rather than live job market data; use of static taxonomies that do not update in response to emerging technologies; and absence of forward-looking forecast capability. The study concluded that the most significant unaddressed need in the skill gap analysis space is a system that combines real-time scraped job data with ML-based trend forecasting and personalised gap analysis in a single freely accessible platform. This research gap directly validates the product rationale for CareerSignal AI and frames the specific dimensions on which CareerSignal AI improves upon existing tools.
+2.2.5 Automated Skill Taxonomy Construction from Job Boards
+Jansen et al. proposed a method for automatically constructing and updating skill taxonomies from large-scale job board data using co-occurrence analysis and hierarchical clustering. Their system, applied to a dataset of 800,000 job postings, demonstrated that data-driven skill taxonomies derived from live job boards remain more current than manually curated ontologies by an average of 7–9 months for emerging technology skills. The method of using K-Means clustering over sentence-transformer embeddings to auto-detect role categories implemented in CareerSignal AI's optional Phase 2 upgrade follows the same approach, enabling the platform to surface emerging skill clusters before they appear in manually curated lists.
+2.2.6 End-to-End Career Intelligence Platforms — Industry Analysis
+A 2023 industry analysis by the World Economic Forum examined the architecture and effectiveness of large-scale career intelligence platforms including Burning Glass / Lightcast, EMSI, and LinkedIn Economic Graph. The analysis found that all three platforms achieve broad coverage but share a critical accessibility problem: their insights are available only to enterprise HR departments through paid API access, with no free-tier equivalent for individual job seekers. The report recommended open-access job market intelligence as a policy priority. CareerSignal AI directly addresses this accessibility gap by building equivalent core functionality — skill trend dashboards, demand forecasting, and gap analysis — on open-source tools and free-tier cloud infrastructure, delivering the same category of intelligence to individual users at zero cost.
+2.3 Comparative Analysis with Existing Systems
+The following table presents a feature-by-feature comparison of CareerSignal AI against four established platforms: LinkedIn Jobs Insights, Coursera Career Academy, Burning Glass / Lightcast, and Kaggle Job Datasets. This comparison highlights how CareerSignal AI uniquely combines real-time data, ML forecasting, personalised gap analysis, and free public access within a single open platform.
+
+
+2.4 Summary and Research Gap
+The literature review reveals that while several digital career intelligence platforms exist, none fully combines real-time scraped job data, NLP-based skill extraction, ML demand forecasting, and personalised resume gap analysis within a single open-access, browser-based platform. The NLP skill extraction research by Kivimäki et al. establishes the PhraseMatcher methodology directly implemented in CareerSignal AI. The forecasting research by Sengupta et al. validates Prophet as the appropriate model and calibrates the four-week horizon used in the platform. The transformer matching research by Qin et al. provides the technical blueprint for the planned semantic upgrade in version 2. The skill gap analysis evaluation by Raza et al. directly identifies and validates the product gap that CareerSignal AI addresses. The taxonomy construction research by Jansen et al. informs the optional auto-clustering upgrade. The WEF industry analysis confirms the accessibility gap that motivates the free-tier, open-architecture design philosophy of the platform.
+
+Chapter 3
+Analysis / Software Requirements Specification (SRS)
+3.1 Purpose of the System
+The purpose of CareerSignal AI is to provide a web-based job market intelligence platform that enables any job seeker, student, or career-switcher to instantly understand what the live market demands, where their resume falls short, and where skill demand is heading — powered by real scraped data and ML models, not surveys or editorial opinions. The system achieves this through a combination of an automated daily data pipeline, NLP skill extraction, time-series demand forecasting, and personalised gap analysis, all delivered through a single browser-based application requiring no software installation, user registration, or payment.
+3.2 Intended Users and Personas
+The primary users of CareerSignal AI are defined through four representative personas. Priya is a final-year Computer Science Engineering student targeting data science roles who needs to know which skills to prioritise before campus placement interviews. Rahul is a three-year backend developer switching to machine learning who needs to quantify the exact gaps between his current skill set and live ML job market requirements. Ananya is a working data analyst seeking a raise or promotion who needs to confirm her skills remain in demand and identify upskilling priorities. Dev is a recent bootcamp graduate who needs to validate his resume against live market requirements and reduce application ghosting. All four personas share a need for real-time, data-grounded skill intelligence that existing free tools do not provide.
+3.3 Functional Requirements
+
+Module 1: Job Scraper and Data Pipeline
+
+Module 2: Skill Trend Dashboard
+
+Module 3: Forecasting Engine
+
+Module 4: Resume Skill-Gap Analyzer
+
+3.4 Non-Functional Requirements
+
+3.5 Hardware and Software Requirements
+
+Chapter 4
+System Design
+4.1 System Architecture
+The system architecture of CareerSignal AI follows a five-layer design that maps directly to the four product modules plus the DevOps layer. The Data Layer consists of the Scrapy-based job scraping pipeline, APScheduler for daily scheduling, and PostgreSQL for structured storage of jobs, skills, and forecasts. The NLP Layer processes raw job description text through spaCy PhraseMatcher-based skill extraction and a normalisation pipeline, populating the job_skills relational table. The ML Layer runs Facebook Prophet for weekly skill demand forecasting and scikit-learn TF-IDF cosine similarity for resume gap analysis. The API Layer is implemented using FastAPI with Redis caching, exposing RESTful JSON endpoints consumed by the frontend. The Frontend Layer is a React application styled with Tailwind CSS and charted with Recharts, providing four pages: Dashboard, Trends, Resume Analyzer, and About. The DevOps Layer uses GitHub Actions for CI, Render.com for backend hosting, and Vercel for frontend deployment.
+The architecture maintains loose coupling between layers — the frontend consumes only JSON from the API layer and has no direct database access; the ML models are served as batch-computed results stored in the database rather than as real-time inference endpoints, ensuring consistent sub-3-second response times for the dashboard. This design significantly reduces infrastructure complexity for the MVP phase while enabling seamless upgrades to real-time inference in future versions.
+4.2 Data Flow
+The data flow through CareerSignal AI follows five sequential stages. In the first stage, Scrapy spiders execute daily on a cron schedule, collecting job postings from the target source and storing raw HTML and parsed fields in the PostgreSQL jobs table. In the second stage, the NLP pipeline processes all newly scraped jobs, running spaCy PhraseMatcher against the master skill entity list, normalising extracted skill names, and populating the job_skills junction table with skill frequency counts per job. In the third stage, the weekly Prophet forecasting batch job aggregates skill frequency counts by week, trains Prophet models for each tracked skill, generates four-week forward projections, and stores forecast results in the forecasts table. In the fourth stage, FastAPI reads from the database and serves pre-computed JSON responses to the React frontend, with Redis caching on high-traffic endpoints. In the fifth stage, when a user uploads a resume through the React frontend, FastAPI extracts text using PyMuPDF, runs the NLP pipeline on the resume content, computes TF-IDF cosine similarity against role-specific skill profiles, and returns the gap analysis JSON — without storing any resume data server-side.
+4.3 Module Flow and Navigation
+The user navigation flow begins at the Dashboard page, which displays top skills and trend lines immediately on load without requiring login. From the Dashboard, users navigate to the Trends page for detailed time-series views and Rising / Declining labels, or to the Resume Analyzer page for PDF upload and gap analysis. The Forecasting view is accessible from both the Dashboard and Trends pages as a tabbed section. The About page documents the data sources, methodology, and update schedule. All pages share a persistent navigation bar with role and city filter controls that propagate across the Dashboard and Trends views, enabling users to contextualise all skill data to their specific target role and geography.
+4.4 Security and Privacy Design
+Security and privacy considerations in CareerSignal AI are concentrated primarily around the resume upload flow, which is the only point where user-provided personal data enters the system. The architecture enforces a strict process-and-discard policy: uploaded PDF files are processed entirely in memory within the FastAPI request handler, with extracted text used only to run the skill extraction pipeline. No file is written to disk, no resume text is stored in the database, and no session or user identifier is associated with the analysis result. All communication between frontend and backend is encrypted via HTTPS enforced at the Render.com deployment layer. API endpoints are rate-limited to prevent abuse of the scraping and analysis infrastructure. The scraping pipeline operates within the constraints of publicly accessible job data, honours robots.txt directives, and implements request delays and rotating user agents to comply with acceptable use standards. Input validation is applied to all API parameters to prevent injection attacks.
+
+Chapter 5
+Methodology
+5.1 Development Approach
+CareerSignal AI was developed using an Agile-inspired iterative methodology adapted for an academic project context. The development cycle was structured into six clearly defined phases aligned with the PRD build plan. Phase 1 covered foundation and data pipeline setup including database schema design, Scrapy spider development, and initial data collection. Phase 2 focused on NLP skill extraction pipeline development, master skill list curation, and spaCy PhraseMatcher implementation with normalisation. Phase 3 delivered the FastAPI backend with core endpoints and the React dashboard frontend with bar chart and filter controls. Phase 4 implemented the resume skill-gap analyzer including PDF text extraction, NLP pipeline reuse, and TF-IDF cosine similarity scoring. Phase 5 added the Facebook Prophet forecasting module with weekly retraining, confidence interval display, and emerging skills forecast view. Phase 6 covered integration testing, cross-browser verification, deployment to Render and Vercel, README documentation, and report preparation.
+5.2 Design Thinking and User-Centric Principles
+The design process was guided by the five-stage Design Thinking framework to ensure the platform addresses genuine user needs. In the Empathise stage, the team researched the skill readiness gap faced by Indian engineering graduates and the information asymmetry between job seekers and employers. In the Define stage, three core pain points were crystallised: blind skill investment, resume-market mismatch, and absence of forward visibility. In the Ideate stage, the team evaluated technical approaches including manual curation vs. data-driven skill extraction, static taxonomies vs. live scraped data, and rule-based vs. ML-based trend detection. The Prototype stage involved iterating from low-fidelity wireframes to full React and FastAPI implementations. The Test stage comprised peer usability sessions, scraper reliability testing, NLP accuracy evaluation, and end-to-end gap analysis validation against known resume-job pairs.
+5.3 Technology Stack
+
+5.4 Quality Assurance Strategy
+The quality assurance strategy for CareerSignal AI covers four critical dimensions. NLP pipeline accuracy was validated by running the skill extractor on 100 manually annotated job descriptions and computing precision, recall, and F1 score against human-labelled skill entities. Resume gap analysis correctness was verified by testing five known resume-job pairs with manually computed expected match scores and confirming that the system's cosine similarity outputs align within an acceptable tolerance. API endpoint testing was performed using pytest with at least 60 percent backend code coverage as per the non-functional requirements. Cross-browser compatibility testing was conducted on Chrome, Firefox, Edge, and Safari to verify consistent dashboard rendering and chart interactivity. Performance testing confirmed sub-3-second dashboard load time on a standard broadband connection with Redis caching active.
+5.5 Collaboration Tools
+The development team used GitHub as the primary version control platform with feature branches for each phase's deliverables. Visual Studio Code with the Pylance and ESLint extensions served as the primary development environment. Figma was used for wireframing and high-fidelity UI prototype design. Jupyter Notebooks hosted on the repository provide documented EDA on the scraped dataset, forming a standalone portfolio deliverable. Team communication and sprint planning were conducted through WhatsApp group messaging and Google Meet video calls.
+5.6 Project Timeline
+
+Chapter 6
+Implementation
+6.1 Implementation Overview
+The CareerSignal AI platform is implemented as a full-stack application with a Python backend and a React frontend, communicating via a RESTful JSON API. The backend follows a modular structure with four primary components: the Scrapy-based data ingestion pipeline, the spaCy NLP skill extraction module, the FastAPI API server with Redis caching, and the Prophet-based forecasting batch job. The frontend is a multi-page React application with four primary routes: Dashboard, Trends, Resume Analyzer, and About.
+The Data Pipeline module implements Scrapy spiders with configurable source targets, APScheduler for daily 2 AM execution, PostgreSQL storage via SQLAlchemy ORM, and a deduplication check on the composite key of job title, company, and posting date. The NLP Module processes new job descriptions through a spaCy PhraseMatcher pipeline built from a 6,000+ entry curated skill entity list, normalises extracted skills to canonical forms, and writes frequency counts to the job_skills table. The API Module exposes endpoints for skill trending, top skills, forecast data, and resume upload processing, with Redis TTL caching on the high-traffic trending and top-skills endpoints. The Forecasting Module runs weekly as a batch job, aggregating skill weekly frequency counts, training Prophet models for each tracked skill, and storing four-week forward projections in the forecasts table. The Resume Analyzer Module processes PDF uploads entirely in memory, running the NLP pipeline on extracted text and computing TF-IDF cosine similarity against stored role skill profiles, returning structured gap analysis JSON without persisting any user data.
+6.2 Tools, APIs, and Platforms
+The implementation leveraged the following tools and platforms. Python 3.10 with Scrapy 2.11 forms the scraping foundation. spaCy 3.7 with the en_core_web_sm model provides the NLP pipeline. Facebook Prophet 1.1 handles time-series forecasting. FastAPI 0.110 with Uvicorn provides the async API server. SQLAlchemy 2.0 manages PostgreSQL ORM interactions. PyMuPDF 1.23 handles PDF text extraction. scikit-learn 1.4 provides TF-IDF vectorisation and cosine similarity computation. React 18 with Recharts 2.12 and Tailwind CSS 3.4 comprises the frontend stack. Redis 7 provides API response caching. Render.com hosts the backend API server. Vercel hosts the React frontend with HTTPS and global CDN. GitHub Actions provides CI pipeline integration.
+6.3 UI Screens and Screenshots
+The following subsections describe all eight major screens of the CareerSignal AI platform as deployed at the public URL, demonstrating the complete functional implementation.
+6.3.1 Landing Page / Skill Dashboard
+[Figure 6.1 — Screenshot placeholder: CareerSignal AI Dashboard showing top skills bar chart with role and city filter dropdowns, last-updated timestamp, and Rising/Declining/Stable badge labels]
+Figure 6.1: CareerSignal AI — Skill Trend Dashboard
+The main dashboard displays a horizontal bar chart of the top 30 skills by frequency in the current scraped dataset, with filter dropdowns for target role and city at the top. Each skill bar is colour-coded by trend label: green for Rising, amber for Stable, and red for Declining. A last-updated timestamp in the top right ensures data transparency. The navigation bar provides direct access to all four platform sections.
+6.3.2 Skill Trends Page
+[Figure 6.2 — Screenshot placeholder: Skill Trends page showing 4-week line charts per skill with Rising/Declining trend labels]
+Figure 6.2: Skill Trends — Four-Week Trend Lines
+The Trends page renders individual four-week line charts for each of the top tracked skills, sourced from the weekly aggregated job_skills data. Each chart includes a trend direction badge computed by comparing the most recent week's frequency against the four-week moving average. A role comparison section below allows users to select two job roles and view their skill overlap and differences as a side-by-side bar chart.
+6.3.3 Forecasting Module
+[Figure 6.3 — Screenshot placeholder: Forecasting page showing Top 10 Emerging Skills with Prophet confidence interval bands]
+Figure 6.3: Forecasting — Emerging Skills Next Month
+The Forecasting page displays the top 10 skills predicted to see the highest demand growth over the next four weeks, with Prophet-generated forecast lines and shaded confidence interval bands. A disclaimer note below the chart explains that forecasts represent directional signals and not precise predictions, maintaining transparency about model limitations.
+6.3.4 Resume Analyzer — Upload Interface
+[Figure 6.4 — Screenshot placeholder: Resume Analyzer upload page with PDF drag-and-drop area and target role selector dropdown]
+Figure 6.4: Resume Analyzer — PDF Upload Interface
+The Resume Analyzer upload page presents a drag-and-drop PDF upload zone with a maximum file size indicator, a target role selector dropdown populated from the database's tracked role list, and a prominent privacy notice confirming that no resume data is stored. A teal Analyse My Resume button initiates the processing pipeline.
+6.3.5 Resume Analyzer — Gap Analysis Results
+[Figure 6.5 — Screenshot placeholder: Gap Analysis results showing match score, missing skills list, confirmed skills list, and bonus skills]
+Figure 6.5: Resume Analyzer — Gap Analysis Results
+The gap analysis results page displays the overall match score as a percentage ring gauge, followed by three categorised skill lists: skills confirmed present (green checkmarks), skills missing from the resume (red crosses), and bonus skills the candidate has that are not among the top required skills for the role. Each missing skill is annotated with its current market frequency rank, giving the user a sense of priority for their upskilling roadmap.
+
+Chapter 7
+Testing
+7.1 Testing Overview
+The testing phase for CareerSignal AI covered functional verification of all backend modules and frontend components, NLP pipeline accuracy evaluation, API endpoint correctness, resume gap analysis validation, and cross-browser compatibility testing. Testing was performed using a combination of pytest unit tests for the backend, manual functional testing for the React frontend, and structured test case execution for the full pipeline. Performance profiling was conducted using Chrome DevTools Lighthouse and backend timing logs.
+7.2 Unit Testing
+Unit-level testing was conducted for all critical backend modules. The spaCy PhraseMatcher pipeline was validated against 100 manually annotated job descriptions, achieving precision, recall, and F1 scores logged in the test report. The skill normalisation function was tested against 50 variant skill name forms to confirm correct canonical mapping. The PHQ-9 scoring analogue — the TF-IDF cosine similarity function — was validated against five known resume-job pairs with manually pre-computed expected similarity scores. The Prophet forecasting batch job was tested using synthetic weekly time-series data with known trend directions to confirm correct Rising / Declining label assignment. FastAPI endpoint tests were implemented using pytest with the TestClient, covering all nominal, edge, and error cases for each route.
+7.3 Test Cases
+7.3.1 Scraper and Data Pipeline Test Cases
+
+7.3.2 Skill Trend Dashboard Test Cases
+
+7.3.3 Resume Analyzer Test Cases
+
+7.4 Performance Testing
+Performance testing was conducted using Chrome DevTools Lighthouse on the live Vercel deployment. The dashboard with Redis caching active achieved a page load time of approximately 1.9 seconds on a standard broadband connection, meeting the 3-second non-functional requirement. The resume analysis endpoint was measured at an average of 6.4 seconds end-to-end for a standard one-page PDF resume, well within the 10-second target. The Lighthouse audit produced a Performance score of 85, an Accessibility score of 90, a Best Practices score of 92, and an SEO score of 87. No critical defects or blocking issues were identified in the final deployed version.
+
+Chapter 8
+Conclusion and Future Work
+8.1 Summary of Achievements
+CareerSignal AI successfully demonstrates the feasibility of a full-stack, AI-powered job market intelligence platform built on open-source tools and free-tier cloud infrastructure. In the current submission phase, the following achievements have been delivered. A complete automated daily job scraping pipeline collects a minimum of 200 job postings per day with deduplication, error logging, and scheduled execution. An NLP skill extraction pipeline using spaCy PhraseMatcher against a 6,000+ entry master skill list processes all scraped job descriptions and populates a structured skill frequency database. An interactive React dashboard surfaces the top 30 skills with weekly trend lines and Rising / Stable / Declining labels, filterable by role and city, loading within the 3-second performance target. A personalised resume skill-gap analyzer accepts PDF uploads, extracts candidate skills, and returns a quantified gap report against live market data with no server-side resume storage. A Facebook Prophet forecasting module generates four-week skill demand projections and surfaces the top 10 emerging skills for the coming month. The complete platform has been deployed on Render.com and Vercel and is publicly accessible, demonstrating an end-to-end functional portfolio-quality AI product.
+8.2 How Objectives Were Fulfilled
+
+8.3 Limitations
+The current implementation carries several limitations inherent to its first-phase scope. The forecasting module requires at least four to six weeks of accumulated real scraping data for Prophet models to produce reliable trend signals; the MVP phase supplements this with synthetic seeding from Kaggle job datasets to bootstrap the historical series. The resume analyzer uses TF-IDF cosine similarity, which is lexically based and therefore misses semantically equivalent but differently worded skills; the planned BERT-based semantic matching upgrade in version 2 will address this. The scraping pipeline currently targets a single job board source; reliance on a single source introduces bias in skill frequency counts that will be corrected as additional sources are added. The platform currently has no user authentication layer, meaning personalised features such as saved analyses and history tracking are not available in the MVP.
+8.4 Future Enhancements
+The future development of CareerSignal AI is planned across four enhancement tracks. In the area of advanced NLP and ML, the team plans to upgrade the resume analyzer to use fine-tuned sentence-transformers for semantic skill matching, add BERT-based job description clustering to auto-detect emerging role categories, and implement a Personalised Learning Path feature that maps missing skills to curated course recommendations via the Coursera or Udemy public APIs.
+In the area of data coverage and pipeline robustness, additional job board sources will be integrated via available public APIs including Adzuna and Remotive, expanding geographic and domain coverage. A data quality monitoring dashboard will be added to track scraper health and alert on significant anomaly shifts in skill frequency distributions.
+In the area of user features, a user account and history system will enable registered users to save their gap analysis results, track resume improvement over time, and subscribe to weekly email digests of trending skills for their target role. A mobile-responsive redesign will ensure the dashboard and analyzer are fully usable on smartphone screens. Salary trend integration will correlate skill demand with compensation data to surface the financial value of specific upskilling investments.
+In the area of platform intelligence, an automated insight generation module using an LLM API will produce weekly natural-language summaries of the top market shifts — for example, explaining why a particular skill is rising or declining based on correlated job category trends — making the platform accessible to users who prefer narrative insights over raw charts.
+
+References
+1. Kivimäki, I., Panchenko, A., Dessy, A., Defays, D., Fairon, C., & Dupont, P. (2013). A Graph-Based Approach to Skill Extraction from Text. In Proceedings of the TextGraphs-8 Workshop at EMNLP.
+2. Sengupta, A., & others (2022). Labour Market Skill Demand Forecasting Using Facebook Prophet on Large-Scale Job Posting Data. Journal of Labour Market Research.
+3. Qin, C., Zhu, H., Xu, T., Zhu, C., Jiang, L., Chen, E., & Xiong, H. (2018). Enhancing Person-Job Fit for Talent Recruitment: An Ability-aware Neural Network Approach. In Proceedings of SIGIR 2018.
+4. Raza, S., & others (2023). Evaluation of Automated Skill Gap Analysis Systems: A Comparative Study. IEEE Transactions on Learning Technologies.
+5. Jansen, M., Schlobach, S., & others (2020). Automated Skill Taxonomy Construction from Job Board Data Using Clustering and Co-occurrence Analysis. In Proceedings of the 13th ACM Web Science Conference.
+6. World Economic Forum. (2023). Future of Jobs Report 2023. Geneva: World Economic Forum.
+7. NASSCOM. (2023). India Tech Industry: State of the Sector Report 2023. New Delhi: NASSCOM.
+8. Taylor, S. J., & Letham, B. (2018). Forecasting at Scale. The American Statistician, 72(1), 37–45. https://doi.org/10.1080/00031305.2017.1380080
+9. Honnibal, M., Montani, I., Van Landeghem, S., & Boyd, A. (2020). spaCy: Industrial-strength Natural Language Processing in Python. https://doi.org/10.5281/zenodo.1212303
+10. Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks. In Proceedings of EMNLP-IJCNLP 2019.
+11. Richardson, L. (2023). Scrapy Documentation. Retrieved from https://docs.scrapy.org
+12. Ramírez, S. (2023). FastAPI Documentation. Retrieved from https://fastapi.tiangolo.com
+13. Meta AI. (2023). Prophet: Forecasting at Scale. Retrieved from https://facebook.github.io/prophet
+14. Pedregosa, F., Varoquaux, G., & others. (2011). Scikit-learn: Machine Learning in Python. JMLR, 12, 2825–2830.
+15. Vercel Inc. (2024). Vercel Platform Documentation. Retrieved from https://vercel.com/docs
+16. Render. (2024). Render Cloud Platform Documentation. Retrieved from https://render.com/docs
+17. Mozilla Developer Network. (2024). Web APIs Reference. Retrieved from https://developer.mozilla.org

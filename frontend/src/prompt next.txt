@@ -1,0 +1,11 @@
+you to increase this to 10!
+3. For forecast section - I want to make a little change in UI - the profit/loss or Inc demand / dec demand - The green / red % inc/dec should - have a background white/off white (based on font color/palette used for web!) and the green/red text should appear on that white/off white cylindrical pill!
+
+4. In forecast - Remove that background AI logo (like gemini logo that appears in background)
+5. For dashboard section - show min of 20 skills!
+6. In about section - I want you to mention - Devloped By - "Vaishvi Chaudhari" with showing - 
+a. Github (link - https://github.com/Vaishvi-chaudhari) and 
+b. Linkedin Profile (link - https://www.linkedin.com/in/vaishvi-chaudhari-621600272/)
+
+Go for it!
+All the best!
